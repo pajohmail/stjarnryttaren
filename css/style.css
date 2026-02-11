@@ -1,0 +1,1069 @@
+/* ============================================
+   🌟 STJÄRNRYTTARENS MAGISKA UPPDRAG 🌟
+   Magisk CSS för unga äventyrare
+   ============================================ */
+
+/* CSS Variables - Magiskt tema */
+:root {
+    /* Huvudfärger */
+    --color-pink-light: #ffe4ec;
+    --color-pink: #ff69b4;
+    --color-pink-dark: #ff1493;
+    --color-purple-light: #e8d5f9;
+    --color-purple: #9b59b6;
+    --color-purple-dark: #8e44ad;
+    --color-gold: #ffd700;
+    --color-gold-light: #fff3cd;
+
+    /* Regnbågsfärger */
+    --rainbow-1: #ff6b6b;
+    --rainbow-2: #ffa500;
+    --rainbow-3: #ffd93d;
+    --rainbow-4: #6bcb77;
+    --rainbow-5: #4d96ff;
+    --rainbow-6: #9b59b6;
+    --rainbow-7: #ff69b4;
+
+    /* Text */
+    --text-dark: #4a3f55;
+    --text-light: #ffffff;
+
+    /* Bakgrund */
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    --bg-overlay: rgba(255, 255, 255, 0.95);
+
+    /* Skuggor */
+    --shadow-soft: 0 4px 15px rgba(155, 89, 182, 0.3);
+    --shadow-glow: 0 0 20px rgba(255, 105, 180, 0.5);
+    --shadow-gold: 0 0 30px rgba(255, 215, 0, 0.6);
+
+    /* Fonter */
+    --font-main: 'Quicksand', 'Noto Color Emoji', 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
+    --font-fancy: 'Pacifico', cursive;
+    --font-emoji: 'Noto Color Emoji', 'Segoe UI Emoji', 'Apple Color Emoji', 'Twemoji', sans-serif;
+
+    /* Storlekar */
+    --radius-small: 10px;
+    --radius-medium: 20px;
+    --radius-large: 30px;
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--bg-gradient);
+}
+
+/* Twemoji bilder - gör att emojis visas som bilder istället för tecken */
+img.emoji {
+    height: 1.2em;
+    width: 1.2em;
+    margin: 0 0.1em;
+    vertical-align: -0.15em;
+    display: inline-block;
+}
+
+/* Större emojis för specifika element */
+.story-emoji img.emoji {
+    height: 3.5rem;
+    width: 3.5rem;
+}
+
+.welcome-emojis img.emoji {
+    height: 3.5rem;
+    width: 3.5rem;
+}
+
+.reward-star img.emoji {
+    height: 5rem;
+    width: 5rem;
+}
+
+.victory-emoji img.emoji {
+    height: 3.5rem;
+    width: 3.5rem;
+}
+
+.victory-stars img.emoji {
+    height: 2rem;
+    width: 2rem;
+}
+
+.choice-emoji img.emoji {
+    height: 1.4rem;
+    width: 1.4rem;
+}
+
+.stars-display img.emoji {
+    height: 1.3rem;
+    width: 1.3rem;
+}
+
+/* ============================================
+   MAGISK BAKGRUND MED STJÄRNOR
+   ============================================ */
+
+.magic-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(3px 3px at 50px 160px, rgba(255,215,0,0.9), transparent),
+        radial-gradient(2px 2px at 90px 40px, white, transparent),
+        radial-gradient(3px 3px at 130px 80px, rgba(255,105,180,0.8), transparent),
+        radial-gradient(2px 2px at 160px 120px, white, transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 4s ease-in-out infinite;
+}
+
+.twinkling {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(3px 3px at 100px 50px, rgba(255,255,255,0.9), transparent),
+        radial-gradient(2px 2px at 200px 150px, rgba(255,215,0,0.7), transparent),
+        radial-gradient(3px 3px at 300px 100px, rgba(255,105,180,0.8), transparent);
+    background-repeat: repeat;
+    background-size: 400px 200px;
+    animation: twinkle 6s ease-in-out infinite reverse;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ============================================
+   SCREENS - Grundläggande skärmhantering
+   ============================================ */
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   VÄLKOMSTSKÄRM
+   ============================================ */
+
+.welcome-container {
+    background: var(--bg-overlay);
+    padding: 40px;
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 105, 180, 0.1) 50%,
+        transparent 70%
+    );
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.welcome-emojis {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.game-title {
+    font-family: var(--font-fancy);
+    font-size: 2.5rem;
+    background: linear-gradient(45deg, var(--color-pink-dark), var(--color-purple), var(--color-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-decoration {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    letter-spacing: 5px;
+}
+
+.name-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.name-input-container label {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-purple-dark);
+}
+
+#player-name {
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    font-family: var(--font-main);
+    border: 3px solid var(--color-pink);
+    border-radius: var(--radius-medium);
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#player-name:focus {
+    border-color: var(--color-purple);
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.02);
+}
+
+#player-name::placeholder {
+    color: #ccc;
+}
+
+.welcome-hint {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: var(--color-purple);
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   MAGISKA KNAPPAR
+   ============================================ */
+
+.magic-button {
+    position: relative;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-family: var(--font-main);
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, var(--color-pink) 0%, var(--color-purple) 100%);
+    border: none;
+    border-radius: var(--radius-medium);
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.magic-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.magic-button:not(:disabled):hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-glow);
+}
+
+.magic-button:not(:disabled):active {
+    transform: translateY(0) scale(0.98);
+}
+
+.button-sparkle {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.magic-button:not(:disabled):hover .button-sparkle {
+    left: 100%;
+}
+
+/* ============================================
+   SPELSKÄRM - HEADER
+   ============================================ */
+
+#game-screen {
+    justify-content: flex-start;
+    padding: 15px;
+    gap: 15px;
+}
+
+#game-screen.active {
+    display: flex;
+}
+
+.game-header {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-overlay);
+    padding: 15px 20px;
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-soft);
+}
+
+.progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.progress-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-purple-dark);
+}
+
+.stars-display {
+    display: flex;
+    gap: 5px;
+}
+
+.star {
+    font-size: 1.5rem;
+    filter: grayscale(100%) opacity(0.4);
+    transition: all 0.5s ease;
+}
+
+.star.collected {
+    filter: none;
+    animation: starPop 0.6s ease-out;
+}
+
+@keyframes starPop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.5); }
+    100% { transform: scale(1); }
+}
+
+.star.collected::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: starGlow 2s ease-in-out infinite;
+}
+
+@keyframes starGlow {
+    0%, 100% { filter: drop-shadow(0 0 5px gold); }
+    50% { filter: drop-shadow(0 0 15px gold); }
+}
+
+.level-indicator {
+    background: linear-gradient(135deg, var(--color-gold), #ffaa00);
+    padding: 8px 15px;
+    border-radius: var(--radius-small);
+    font-weight: 700;
+    color: var(--text-dark);
+    box-shadow: var(--shadow-gold);
+}
+
+/* ============================================
+   STORY CONTAINER
+   ============================================ */
+
+.story-container {
+    width: 100%;
+    max-width: 700px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.story-frame {
+    background: var(--bg-overlay);
+    border-radius: var(--radius-large);
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.story-frame::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg,
+        var(--rainbow-1),
+        var(--rainbow-2),
+        var(--rainbow-3),
+        var(--rainbow-4),
+        var(--rainbow-5),
+        var(--rainbow-6),
+        var(--rainbow-7)
+    );
+}
+
+.story-emoji {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.story-text-container {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.story-text-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.story-text-container::-webkit-scrollbar-track {
+    background: var(--color-pink-light);
+    border-radius: 4px;
+}
+
+.story-text-container::-webkit-scrollbar-thumb {
+    background: var(--color-pink);
+    border-radius: 4px;
+}
+
+.story-text {
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    text-align: left;
+}
+
+/* ============================================
+   ORDLISTA - KLICKBARA ORD
+   ============================================ */
+
+.glossary-word {
+    color: var(--color-purple-dark);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: var(--color-pink);
+    text-underline-offset: 3px;
+    cursor: help;
+    position: relative;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+
+.glossary-word:hover {
+    color: var(--color-pink-dark);
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+}
+
+.glossary-popup {
+    position: fixed;
+    z-index: 1000;
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+    border: 3px solid var(--color-pink);
+    border-radius: var(--radius-medium);
+    padding: 15px 20px;
+    max-width: 250px;
+    box-shadow: var(--shadow-glow);
+    animation: popIn 0.3s ease-out;
+    pointer-events: none;
+}
+
+.glossary-popup.hidden {
+    display: none;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.glossary-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.glossary-word-title {
+    font-weight: 700;
+    color: var(--color-purple-dark);
+    font-size: 1.1rem;
+}
+
+.glossary-word-title::before {
+    content: '📖 ';
+}
+
+.glossary-meaning {
+    color: var(--text-dark);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.glossary-arrow {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--color-pink);
+}
+
+/* ============================================
+   VALKNAPPAR
+   ============================================ */
+
+.choices-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.choice-button {
+    position: relative;
+    padding: 20px 25px;
+    font-size: 1.1rem;
+    font-family: var(--font-main);
+    font-weight: 600;
+    color: var(--text-dark);
+    background: var(--bg-overlay);
+    border: 3px solid var(--color-pink);
+    border-radius: var(--radius-medium);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.choice-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--color-pink-light), var(--color-purple-light));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.choice-button:hover {
+    border-color: var(--color-purple);
+    transform: translateX(10px) scale(1.02);
+    box-shadow: var(--shadow-glow);
+}
+
+.choice-button:hover::before {
+    opacity: 1;
+}
+
+.choice-button:active {
+    transform: translateX(5px) scale(0.98);
+}
+
+.choice-emoji {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+/* Quiz-knappar */
+.choice-button.quiz-option {
+    border-color: var(--color-gold);
+}
+
+.choice-button.quiz-option:hover {
+    border-color: var(--color-purple);
+}
+
+.choice-button.correct {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    border-color: #28a745;
+    animation: correctPulse 0.5s ease;
+}
+
+.choice-button.incorrect {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    border-color: #dc3545;
+    animation: shake 0.5s ease;
+}
+
+@keyframes correctPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* ============================================
+   BELÖNINGSEFFEKTER
+   ============================================ */
+
+.reward-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
+}
+
+.reward-overlay.hidden {
+    display: none;
+}
+
+.reward-content {
+    background: var(--bg-overlay);
+    padding: 40px;
+    border-radius: var(--radius-large);
+    text-align: center;
+    max-width: 400px;
+    animation: rewardPop 0.5s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes rewardPop {
+    0% { transform: scale(0) rotate(-10deg); }
+    50% { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+.reward-star {
+    font-size: 6rem;
+    animation: starSpin 1s ease-out, starGlow 2s ease-in-out infinite;
+}
+
+@keyframes starSpin {
+    from { transform: rotate(0deg) scale(0); }
+    to { transform: rotate(360deg) scale(1); }
+}
+
+.reward-title {
+    font-family: var(--font-fancy);
+    font-size: 2rem;
+    color: var(--color-purple-dark);
+    margin: 15px 0;
+}
+
+.reward-text {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.reward-continue {
+    margin-top: 10px;
+}
+
+/* Partikeleffekt */
+.particle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 2rem;
+    z-index: 1000;
+    animation: particleFly 1s ease-out forwards;
+}
+
+@keyframes particleFly {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+    }
+}
+
+/* ============================================
+   VINSTSKÄRM
+   ============================================ */
+
+.victory-container {
+    background: var(--bg-overlay);
+    padding: 50px;
+    border-radius: var(--radius-large);
+    text-align: center;
+    max-width: 500px;
+    position: relative;
+    overflow: hidden;
+    animation: victoryAppear 1s ease-out;
+}
+
+@keyframes victoryAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.victory-stars {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    animation: rainbowGlow 2s linear infinite;
+}
+
+@keyframes rainbowGlow {
+    0% { filter: hue-rotate(0deg) drop-shadow(0 0 10px gold); }
+    100% { filter: hue-rotate(360deg) drop-shadow(0 0 10px gold); }
+}
+
+.victory-title {
+    font-family: var(--font-fancy);
+    font-size: 3rem;
+    background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-5), var(--rainbow-7));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.victory-emoji {
+    font-size: 4rem;
+    margin: 20px 0;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.victory-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+/* Konfetti */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(500px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   MENY OVERLAY
+   ============================================ */
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.menu-overlay.hidden {
+    display: none;
+}
+
+.menu-container {
+    background: var(--bg-overlay);
+    padding: 40px;
+    border-radius: var(--radius-large);
+    text-align: center;
+    min-width: 300px;
+    animation: fadeIn 0.3s ease;
+}
+
+.menu-container h2 {
+    font-family: var(--font-fancy);
+    font-size: 1.8rem;
+    color: var(--color-purple-dark);
+    margin-bottom: 25px;
+}
+
+.menu-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    font-size: 1.1rem;
+    font-family: var(--font-main);
+    font-weight: 600;
+    color: var(--text-dark);
+    background: linear-gradient(135deg, var(--color-pink-light), var(--color-purple-light));
+    border: 2px solid var(--color-pink);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.menu-button:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-glow);
+}
+
+.menu-info {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px dashed var(--color-pink);
+    color: var(--color-purple);
+    font-weight: 600;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.game-footer {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.small-button {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    font-family: var(--font-main);
+    font-weight: 600;
+    color: var(--text-dark);
+    background: var(--bg-overlay);
+    border: 2px solid var(--color-pink);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.small-button:hover {
+    background: var(--color-pink-light);
+    transform: scale(1.05);
+}
+
+.player-name-display {
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.player-name-display::before {
+    content: '🌟 ';
+}
+
+/* ============================================
+   RESPONSIV DESIGN
+   ============================================ */
+
+@media (max-width: 600px) {
+    .welcome-container {
+        padding: 25px;
+        margin: 10px;
+    }
+
+    .game-title {
+        font-size: 1.8rem;
+    }
+
+    .welcome-emojis {
+        font-size: 3rem;
+    }
+
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .story-frame {
+        padding: 20px;
+    }
+
+    .story-emoji {
+        font-size: 3rem;
+    }
+
+    .story-text {
+        font-size: 1.1rem;
+    }
+
+    .choice-button {
+        padding: 15px 20px;
+        font-size: 1rem;
+    }
+
+    .stars-display {
+        justify-content: center;
+    }
+
+    .star {
+        font-size: 1.3rem;
+    }
+
+    .reward-content,
+    .victory-container,
+    .menu-container {
+        padding: 25px;
+        margin: 15px;
+    }
+
+    .victory-title {
+        font-size: 2rem;
+    }
+
+    .reward-star {
+        font-size: 4rem;
+    }
+}
+
+/* Tillgänglighet */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus states för tillgänglighet */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--color-purple);
+    outline-offset: 2px;
+}
+
+/* Print styling (om någon vill skriva ut storyn) */
+@media print {
+    .magic-background,
+    .game-header,
+    .game-footer,
+    .choices-container,
+    button {
+        display: none !important;
+    }
+
+    .story-frame {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
